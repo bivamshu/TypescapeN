@@ -6,20 +6,6 @@
 [node name="Game Over" type="Node2D"]
 script = ExtResource("1_m8qr0")
 
-[node name="ScoreLabel" type="Label" parent="."]
-offset_left = 774.0
-offset_top = 268.0
-offset_right = 844.0
-offset_bottom = 291.0
-theme_override_fonts/font = ExtResource("2_lu60t")
-text = "Score:"
-
-[node name="ReasonOfDeath" type="Label" parent="."]
-offset_left = 470.0
-offset_top = 181.0
-offset_right = 510.0
-offset_bottom = 209.0
-
 [node name="WPMLabel" type="Label" parent="."]
 offset_left = 291.0
 offset_top = 268.0
@@ -73,5 +59,9 @@ theme_override_fonts/font = ExtResource("2_lu60t")
 text = "Game Over!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(590, 290)
+zoom = Vector2(1.68, 1.68)
 
 [connection signal="pressed" from="ReplayButton" to="." method="_on_replay_button_pressed"]

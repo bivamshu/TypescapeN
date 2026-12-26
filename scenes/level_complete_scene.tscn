@@ -62,4 +62,8 @@ theme_override_fonts/font = ExtResource("3_olgjr")
 text = "Replay
 "
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(590, 290)
+zoom = Vector2(1.68, 1.68)
+
 [connection signal="pressed" from="ReplayButton" to="." method="_on_replay_pressed"]

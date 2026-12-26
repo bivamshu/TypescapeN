@@ -49,7 +49,6 @@
 [ext_resource type="Texture2D" uid="uid://ola2rl1kgek5" path="res://assets/Home_Page/frame_apngframe46.png" id="45_6ukm2"]
 [ext_resource type="FontFile" uid="uid://dgsrg1r6y53js" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="47_jpsih"]
 [ext_resource type="FontFile" uid="uid://qhh3ydhtd2fj" path="res://assets/fonts/PixelOperator8.ttf" id="48_em755"]
-[ext_resource type="Script" path="res://scenes/quit.gd" id="50_8gykx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6p5tp"]
 animations = [{
@@ -248,21 +247,6 @@ text = "Start"
 expand_icon = true
 script = ExtResource("2_opv5p")
 
-[node name="Leaderboard" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("48_em755")
-theme_override_font_sizes/font_size = 25
-text = "Lederboard"
-
-[node name="Setting" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("48_em755")
-theme_override_font_sizes/font_size = 25
-text = "Setting
-"
-
 [node name="Quit" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_constants/outline_size = 10
@@ -270,11 +254,10 @@ theme_override_fonts/font = ExtResource("48_em755")
 theme_override_font_sizes/font_size = 25
 text = "Quit
 "
-script = ExtResource("50_8gykx")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(580, 322)
-zoom = Vector2(1.24, 1.24)
+zoom = Vector2(1.68, 1.68)
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="."]
 offset_top = 138.0

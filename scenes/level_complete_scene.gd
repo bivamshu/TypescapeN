@@ -1,36 +1,32 @@
 extends Node2D
+## Shown at the end of a level.
 
-@onready var wpm_label = $WPMLabel
-@onready var replay_button = $ReplayButton
-@onready var next_button = $NextLevelButton
-@onready var menu_button = $MainMenuButton
+const LAST_LEVEL := 2
 
-var final_wpm = 0
-var final_score = 0
-var next_level_path = ""
+var level := 1
+var player_wpm := 0
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	wpm_label.text = "WPM = %d" % final_wpm
-	
-	replay_button.pressed.connect(_on_replay_pressed)
-	replay_button.pressed.connect(_on_next_pressed)
-	menu_button.pressed.connect(_on_menu_pressed)
+	$Level.text = "Level %d" % level
+	$WPMLabel.text = "Words per minute: %d" % player_wpm
+	$NextLevelButton.visible = level < LAST_LEVEL
+	$NextLevelButton.pressed.connect(_open_level.bind(level + 1))
+	$MainMenuButton.pressed.connect(_on_menu_pressed)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func set_results(wpm, next_level):
-	final_wpm = wpm
-	next_level_path = next_level
-	
-func _on_replay_pressed():
-	get_tree().reload_curren_scene()
-	
-func _on_next_pressed():
-	if next_level_path != "":
-		get_tree().change_scene_to_file(next_level_path)
-	else:
-		print("No next level found.")
 
-func _on_menu_pressed():
+func set_level_data(path: String, wpm: int) -> void:
+	level = path.get_file().get_basename().trim_prefix("level_").to_int()
+	player_wpm = wpm
+
+
+func _open_level(number: int) -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/level_%d.tscn" % number)
+
+
+func _on_replay_pressed() -> void:
+	_open_level(level)
+
+
+func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/Home_Page.tscn")
-	

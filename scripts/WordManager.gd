@@ -1,43 +1,26 @@
-extends Node
-
 class_name WordManager
+extends Node
+## Picks the words to type.
 
-var jump_words = []  # Remove type hint for Array[String] as it's causing issues
-var current_word = ""
-var previous_word = ""
+const WORDS_FILE_PATH := "res://data/jump_words.txt"
 
-const WORDS_FILE_PATH = "res://data/jump_words.txt"
+var words: PackedStringArray = []
 
-func _ready():
-	load_words()
-	pick_random_word()
 
-func load_words():
-	if FileAccess.file_exists(WORDS_FILE_PATH):
-		print("file found")
-		var file = FileAccess.open(WORDS_FILE_PATH, FileAccess.READ)
-		while !file.eof_reached():
-			var line = file.get_line().strip_edges()
-			if line:
-				jump_words.append(line)
-	else:
+func load_words() -> void:
+	var file := FileAccess.open(WORDS_FILE_PATH, FileAccess.READ)
+	if file == null:
 		push_error("Words file not found at: " + WORDS_FILE_PATH)
+		return
+	for line in file.get_as_text().split("\n"):
+		var word := line.strip_edges().to_lower()
+		if word and not words.has(word):
+			words.append(word)
 
-func pick_random_word() -> String:
-	#print("picking words")
-	if jump_words.is_empty():
-		#print(jump_words)
-		return ""
-	#print(jump_words)
-	var new_word = ""
-	# Keep trying until we get a different word
-	while new_word == "" or new_word == current_word:
-		new_word = jump_words[randi() % jump_words.size()]
-	
-	previous_word = current_word
-	current_word = new_word
-	print("current words : ", current_word)
-	return current_word
 
-func check_word(input: String) -> bool:
-	return input.to_lower() == current_word.to_lower()
+## A random word, different from the ones already on screen.
+func pick_random_word(showing: Array = []) -> String:
+	var word := ""
+	while word == "" or word in showing:
+		word = words[randi() % words.size()]
+	return word
